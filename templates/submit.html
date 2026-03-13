@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow border-0 rounded-3 mt-4">
+            <div class="card-header bg-primary text-white text-center py-3 rounded-top-3">
+                <h4 class="mb-0 fw-bold">Create New Goal</h4>
+            </div>
+            <div class="card-body p-4">
+                <form id="goalForm" action="{{ url_for('submit') }}" method="POST" class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <label for="title" class="form-label fw-semibold">Goal Title <span
+                                class="text-danger">*</span></label>
+                        <input type="text" class="form-control form-control-lg" id="title" name="title"
+                            placeholder="e.g. Learn Python" required>
+                        <div class="invalid-feedback">A clear title is required.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label fw-semibold">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3"
+                            placeholder="Break down your goal details here..."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="category" class="form-label fw-semibold">Category <span
+                                class="text-danger">*</span></label>
+                        <select class="form-select" id="category" name="category" required>
+                            <option value="" disabled selected>Select a category</option>
+                            <option value="Study">Study & Academics</option>
+                            <option value="Fitness">Health & Fitness</option>
+                            <option value="Career">Career & Business</option>
+                            <option value="Personal">Personal Development</option>
+                            <option value="Financial">Financial Habits</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <div class="invalid-feedback">Please select a fitting category.</div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-sm-6 mb-3 mb-sm-0">
+                            <label for="start_date" class="form-label fw-semibold">Start Date <span
+                                    class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="start_date" name="start_date" required>
+                            <div class="invalid-feedback">Please choose a start date.</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="deadline" class="form-label fw-semibold">Deadline <span
+                                    class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="deadline" name="deadline" required>
+                            <div class="invalid-feedback" id="deadlineError">Deadline must be on or after the start
+                                date.</div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-2">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold shadow-sm">Save Goal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
