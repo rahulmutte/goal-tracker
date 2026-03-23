@@ -1,61 +1,66 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="row justify-content-center">
+<div class="row justify-content-center pt-4">
     <div class="col-md-8 col-lg-6">
-        <div class="card shadow border-0 rounded-3 mt-4">
-            <div class="card-header bg-secondary text-white text-center py-3 rounded-top-3">
-                <h4 class="mb-0 fw-bold">Edit Goal Setup</h4>
+        <div class="glass-card p-5">
+            <div class="text-center mb-4">
+                <div class="d-inline-block bg-info bg-opacity-10 text-info p-3 rounded-circle mb-3 shadow-sm">
+                    <i class="bi bi-sliders display-5"></i>
+                </div>
+                <h3 class="fw-bold">Adjust Trajectory</h3>
+                <p class="text-secondary">Refine your goal details and deadlines here.</p>
             </div>
-            <div class="card-body p-4">
-                <form id="editForm" action="{{ url_for('edit', id=goal.id) }}" method="POST" class="needs-validation"
-                    novalidate>
-                    <div class="mb-3">
-                        <label for="title" class="form-label fw-semibold">Goal Title <span
-                                class="text-danger">*</span></label>
-                        <input type="text" class="form-control form-control-lg" id="title" name="title"
-                            value="{{ goal.title }}" required>
-                        <div class="invalid-feedback">A clear title is required.</div>
-                    </div>
 
-                    <div class="mb-3">
-                        <label for="description" class="form-label fw-semibold">Description</label>
-                        <textarea class="form-control" id="description" name="description"
-                            rows="3">{{ goal.description }}</textarea>
-                    </div>
+            <form id="editForm" action="{{ url_for('edit', id=goal.id) }}" method="POST" class="needs-validation"
+                novalidate>
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="title" name="title" value="{{ goal.title }}"
+                        placeholder=" " required>
+                    <label for="title" class="fw-medium text-muted"><i class="bi bi-pen me-1"></i> Goal Title *</label>
+                    <div class="invalid-feedback">A clear title is required.</div>
+                </div>
 
-                    <div class="mb-3">
-                        <label for="category" class="form-label fw-semibold">Category <span
-                                class="text-danger">*</span></label>
-                        <select class="form-select" id="category" name="category" required>
-                            <option value="Study" {% if goal.category=='Study' %}selected{% endif %}>Study & Academics
-                            </option>
-                            <option value="Fitness" {% if goal.category=='Fitness' %}selected{% endif %}>Health &
-                                Fitness</option>
-                            <option value="Career" {% if goal.category=='Career' %}selected{% endif %}>Career & Business
-                            </option>
-                            <option value="Personal" {% if goal.category=='Personal' %}selected{% endif %}>Personal
-                                Development</option>
-                            <option value="Financial" {% if goal.category=='Financial' %}selected{% endif %}>Financial
-                                Habits</option>
-                            <option value="Other" {% if goal.category=='Other' %}selected{% endif %}>Other</option>
-                        </select>
-                        <div class="invalid-feedback">Please select a fitting category.</div>
-                    </div>
+                <div class="form-floating mb-3">
+                    <textarea class="form-control" id="description" name="description" placeholder=" "
+                        style="height: 100px">{{ goal.description }}</textarea>
+                    <label for="description" class="fw-medium text-muted"><i class="bi bi-card-text me-1"></i>
+                        Description</label>
+                </div>
 
-                    <div class="mb-4">
-                        <label for="deadline" class="form-label fw-semibold">Adjust Deadline <span
-                                class="text-danger">*</span></label>
-                        <input type="date" class="form-control" id="deadline" name="deadline"
-                            value="{{ goal.deadline }}" required>
-                        <div class="invalid-feedback" id="editDeadlineError">Deadline is required.</div>
-                    </div>
+                <div class="form-floating mb-3">
+                    <select class="form-select" id="category" name="category" required>
+                        <option value="Study" {% if goal.category=='Study' %}selected{% endif %}>Study & Academics
+                        </option>
+                        <option value="Fitness" {% if goal.category=='Fitness' %}selected{% endif %}>Health & Fitness
+                        </option>
+                        <option value="Career" {% if goal.category=='Career' %}selected{% endif %}>Career & Business
+                        </option>
+                        <option value="Personal" {% if goal.category=='Personal' %}selected{% endif %}>Personal
+                            Development</option>
+                        <option value="Financial" {% if goal.category=='Financial' %}selected{% endif %}>Financial
+                            Habits</option>
+                        <option value="Other" {% if goal.category=='Other' %}selected{% endif %}>Other</option>
+                    </select>
+                    <label for="category" class="fw-medium text-muted"><i class="bi bi-tags me-1"></i> Category
+                        *</label>
+                    <div class="invalid-feedback">Selected category is required.</div>
+                </div>
 
-                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                        <a href="{{ url_for('home') }}" class="btn btn-outline-secondary px-4 me-md-2">Cancel</a>
-                        <button type="submit" class="btn btn-primary px-4 shadow-sm">Update Goal</button>
-                    </div>
-                </form>
-            </div>
+                <div class="form-floating mb-4">
+                    <input type="date" class="form-control focus-ring focus-ring-primary border-primary" id="deadline"
+                        name="deadline" value="{{ goal.deadline }}" required>
+                    <label for="deadline" class="fw-medium text-primary fw-bold"><i
+                            class="bi bi-calendar-check me-1"></i> Adjust Deadline *</label>
+                    <div class="invalid-feedback" id="editDeadlineError">Deadline is required.</div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                    <a href="{{ url_for('home') }}"
+                        class="btn btn-outline-secondary px-4 rounded-pill me-md-2 shadow-sm fw-medium">Cancel</a>
+                    <button type="submit" class="btn btn-gradient px-4 rounded-pill shadow fw-bold">Apply
+                        Changes</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>

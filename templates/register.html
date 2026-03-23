@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center pt-5 mt-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="glass-card p-5 shadow-lg border-info border-top border-4">
+            <div class="text-center mb-4">
+                <h3 class="fw-bold mb-1">Join TrackerPro</h3>
+                <p class="text-secondary small">Create an account and start crushing goals.</p>
+            </div>
+
+            <form action="{{ url_for('register') }}" method="POST" class="needs-validation" novalidate>
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control focus-ring focus-ring-info" id="username" name="username"
+                        placeholder=" " required>
+                    <label for="username" class="fw-medium text-muted"><i class="bi bi-person me-1"></i> Choose
+                        Username</label>
+                </div>
+
+                <div class="form-floating mb-4">
+                    <input type="password" class="form-control focus-ring focus-ring-info" id="password" name="password"
+                        placeholder=" " required minlength="6">
+                    <label for="password" class="fw-medium text-muted"><i class="bi bi-lock-fill me-1"></i> Create
+                        Password</label>
+                    <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                </div>
+
+                <button type="submit"
+                    class="btn btn-gradient btn-lg bg-gradient-info w-100 rounded-pill shadow-sm fw-bold mb-3 text-white border-0">Sign
+                    Up Free</button>
+            </form>
+
+            <div class="text-center mt-3">
+                <p class="small text-muted mb-0">Already have an account? <a href="{{ url_for('login') }}"
+                        class="text-info fw-bold text-decoration-none">Log in</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

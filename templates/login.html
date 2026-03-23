@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center pt-5 mt-4">
+    <div class="col-md-6 col-lg-5" data-aos="zoom-in-up" data-aos-duration="800">
+        <div class="glass-card p-5 shadow-lg border-primary border-top border-4">
+            <div class="text-center mb-4">
+                <h3 class="fw-bold mb-1">Welcome Back!</h3>
+                <p class="text-secondary small">Access your goal dashboard to track progress.</p>
+            </div>
+
+            <form action="{{ url_for('login') }}" method="POST" class="needs-validation" novalidate>
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control focus-ring focus-ring-primary" id="username" name="username"
+                        placeholder=" " required>
+                    <label for="username" class="fw-medium text-muted"><i class="bi bi-person me-1"></i>
+                        Username</label>
+                </div>
+
+                <div class="form-floating mb-4">
+                    <input type="password" class="form-control focus-ring focus-ring-primary" id="password"
+                        name="password" placeholder=" " required>
+                    <label for="password" class="fw-medium text-muted"><i class="bi bi-lock me-1"></i> Password</label>
+                </div>
+
+                <button type="submit" class="btn btn-gradient btn-lg w-100 rounded-pill shadow-sm fw-bold mb-3">Sign
+                    In</button>
+            </form>
+
+            <div class="text-center mt-3">
+                <p class="small text-muted mb-0">Don't have an account? <a href="{{ url_for('register') }}"
+                        class="text-primary fw-bold text-decoration-none">Sign up</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

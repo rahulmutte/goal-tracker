@@ -1,63 +1,77 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="row justify-content-center">
+<div class="row justify-content-center pt-4">
     <div class="col-md-8 col-lg-6">
-        <div class="card shadow border-0 rounded-3 mt-4">
-            <div class="card-header bg-primary text-white text-center py-3 rounded-top-3">
-                <h4 class="mb-0 fw-bold">Create New Goal</h4>
+        <div class="glass-card p-5">
+            <div class="text-center mb-4">
+                <div class="d-inline-block bg-primary bg-opacity-10 text-primary p-3 rounded-circle mb-3">
+                    <i class="bi bi-rocket-takeoff display-5"></i>
+                </div>
+                <h3 class="fw-bold">Create New Goal</h3>
+                <p class="text-secondary">Define it, set a deadline, and crush it.</p>
             </div>
-            <div class="card-body p-4">
-                <form id="goalForm" action="{{ url_for('submit') }}" method="POST" class="needs-validation" novalidate>
-                    <div class="mb-3">
-                        <label for="title" class="form-label fw-semibold">Goal Title <span
-                                class="text-danger">*</span></label>
-                        <input type="text" class="form-control form-control-lg" id="title" name="title"
-                            placeholder="e.g. Learn Python" required>
-                        <div class="invalid-feedback">A clear title is required.</div>
-                    </div>
 
-                    <div class="mb-3">
-                        <label for="description" class="form-label fw-semibold">Description</label>
-                        <textarea class="form-control" id="description" name="description" rows="3"
-                            placeholder="Break down your goal details here..."></textarea>
-                    </div>
+            <form id="goalForm" action="{{ url_for('submit') }}" method="POST" class="needs-validation" novalidate>
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="title" name="title" placeholder=" " required>
+                    <label for="title" class="fw-medium text-muted"><i class="bi bi-pen me-1"></i> Goal Title *</label>
+                    <div class="invalid-feedback">A clear title is required.</div>
+                </div>
 
-                    <div class="mb-3">
-                        <label for="category" class="form-label fw-semibold">Category <span
-                                class="text-danger">*</span></label>
-                        <select class="form-select" id="category" name="category" required>
-                            <option value="" disabled selected>Select a category</option>
-                            <option value="Study">Study & Academics</option>
-                            <option value="Fitness">Health & Fitness</option>
-                            <option value="Career">Career & Business</option>
-                            <option value="Personal">Personal Development</option>
-                            <option value="Financial">Financial Habits</option>
-                            <option value="Other">Other</option>
-                        </select>
-                        <div class="invalid-feedback">Please select a fitting category.</div>
-                    </div>
+                <div class="form-floating mb-3">
+                    <textarea class="form-control" id="description" name="description" placeholder=" "
+                        style="height: 100px"></textarea>
+                    <label for="description" class="fw-medium text-muted"><i class="bi bi-card-text me-1"></i>
+                        Description</label>
+                </div>
 
-                    <div class="row mb-4">
-                        <div class="col-sm-6 mb-3 mb-sm-0">
-                            <label for="start_date" class="form-label fw-semibold">Start Date <span
-                                    class="text-danger">*</span></label>
+                <div class="mb-3 p-3 bg-white rounded-3 border shadow-sm">
+                    <div class="form-floating">
+                        <textarea class="form-control focus-ring-warning border-warning" id="subtasks" name="subtasks"
+                            placeholder=" " style="height: 80px"></textarea>
+                        <label for="subtasks" class="fw-medium text-muted"><i class="bi bi-list-check me-1"></i>
+                            Milestones (One per line)</label>
+                    </div>
+                    <div class="mt-2 text-dark small fw-medium">
+                        <i class="bi bi-robot text-warning fs-5 align-middle me-1 heartbeat d-inline-block"></i>
+                        <span class="text-primary">AI Coach Tip:</span> Break your goal down into 3-5 subtasks to
+                        increase your odds of success by 40%!
+                    </div>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <select class="form-select" id="category" name="category" required>
+                        <option value="" disabled selected>Choose...</option>
+                        <option value="Study">Study & Academics</option>
+                        <option value="Fitness">Health & Fitness</option>
+                        <option value="Career">Career & Business</option>
+                        <option value="Personal">Personal Development</option>
+                        <option value="Financial">Financial Habits</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <label for="category" class="fw-medium text-muted"><i class="bi bi-tags me-1"></i> Category
+                        *</label>
+                    <div class="invalid-feedback">Selected category is required.</div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6">
+                        <div class="form-floating">
                             <input type="date" class="form-control" id="start_date" name="start_date" required>
-                            <div class="invalid-feedback">Please choose a start date.</div>
+                            <label for="start_date" class="fw-medium text-muted">Start Date *</label>
                         </div>
-                        <div class="col-sm-6">
-                            <label for="deadline" class="form-label fw-semibold">Deadline <span
-                                    class="text-danger">*</span></label>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-floating">
                             <input type="date" class="form-control" id="deadline" name="deadline" required>
-                            <div class="invalid-feedback" id="deadlineError">Deadline must be on or after the start
-                                date.</div>
+                            <label for="deadline" class="fw-medium text-muted">Deadline *</label>
+                            <div class="invalid-feedback" id="deadlineError">Must be on/after start date.</div>
                         </div>
                     </div>
+                </div>
 
-                    <div class="d-grid mt-2">
-                        <button type="submit" class="btn btn-primary btn-lg fw-bold shadow-sm">Save Goal</button>
-                    </div>
-                </form>
-            </div>
+                <button type="submit" class="btn btn-gradient btn-lg w-100 rounded-pill shadow">Launch Goal</button>
+            </form>
         </div>
     </div>
 </div>
